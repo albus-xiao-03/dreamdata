@@ -51,6 +51,21 @@ related_files:
     archive: DD-H-0-R-1
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: approved
+changed_at: "2026-12-26T22:32:05Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The owner explicitly approves this exact revision for experimental adoption as part of DreamData 0.1.0-alpha. The owner acknowledges that detailed review and verification of the complete governance content remain incomplete. The revision may serve as an experimental governance baseline for downstream projects and practical evaluation. This approval does not establish completed verification, stable release eligibility or qualification for DreamData 1.0.0. Subsequent findings and necessary corrections shall be addressed through the applicable governance and release procedures while preserving this released revision."
+related_files:
+  - relation: references
+    archive: DD-H-0-R-1
+-->
+
 <!-- dreamdata:approval:end
 -->
 
