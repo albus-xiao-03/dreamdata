@@ -36,6 +36,19 @@ ground: "The document has been generated. No approval review has been requested 
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-26T22:16:30Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The owner requests approval of this exact initialized revision for inclusion in DreamData 0.1.0-alpha. The review covers the universal document structure, syntax, classification, metadata, status histories, reference rules, logical entry model and source preservation requirements."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
