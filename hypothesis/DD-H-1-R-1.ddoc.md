@@ -36,6 +36,21 @@ ground: "Albus Xiao approved the governance text for experimental use in DreamDa
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-26T22:27:30Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The owner requests approval of this exact initialized revision for experimental adoption in DreamData 0.1.0-alpha. The requested decision concerns the document templates, content obligations, relationship requirements, lifecycle transitions, companion workflows and conformance criteria. Detailed verification remains an independent undertaking."
+related_files:
+  - relation: references
+    archive: DD-H-0-R-1
+-->
+
 <!-- dreamdata:approval:end
 -->
 
