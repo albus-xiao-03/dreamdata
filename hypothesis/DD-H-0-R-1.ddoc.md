@@ -68,6 +68,21 @@ ground: "The source has been generated. Verification of this version has not sta
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-26T22:18:35Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Verification of the initialized Hypothesis has begun for DreamData 0.1.0-alpha. The examination covers structural validity, consistency with the approved governance and addendum, declaration integrity, rule coverage, reference resolution and compatibility with the document-specific profiles."
+related_files:
+  - relation: references
+    archive: DD-H-1-R-1
+-->
+
 <!-- dreamdata:progress:end
 -->
 
