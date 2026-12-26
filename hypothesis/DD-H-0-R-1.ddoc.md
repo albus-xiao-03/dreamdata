@@ -49,6 +49,19 @@ ground: "The owner requests approval of this exact initialized revision for incl
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: approved
+changed_at: "2026-12-26T22:21:15Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The owner explicitly approves this exact revision as the universal document governance baseline for DreamData 0.1.0-alpha. The approval includes the logical entry model and the previously accepted governance addendum. This decision authorizes reliance on the revision within the experimental release scope. Qualification for a stable product release remains a separate decision."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
