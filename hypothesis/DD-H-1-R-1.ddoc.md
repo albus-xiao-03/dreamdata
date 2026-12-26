@@ -70,6 +70,21 @@ ground: "The formal source has been generated. Verification of this version rema
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-26T22:29:25Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Verification of this initialized revision is underway. Structural consistency, declaration integrity, governing-term coverage and compatibility with DD-H-0-R-1 are being examined. Detailed review of the complete document profiles, lifecycle obligations, companion workflows and their practical application remains outstanding. Experimental adoption may proceed under the separately recorded owner decision."
+related_files:
+  - relation: references
+    archive: DD-H-0-R-1
+-->
+
 <!-- dreamdata:progress:end
 -->
 
