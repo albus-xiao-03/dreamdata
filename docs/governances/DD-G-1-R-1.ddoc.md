@@ -53,6 +53,19 @@ ground: "The document is ready for and under reviewing of the human owner."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: approved
+changed_at: "2026-12-27T20:43:06.841Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is approved under the specific condition which may change in the future. Therefore, the document is NOT closed and remaining active."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
