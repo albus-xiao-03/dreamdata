@@ -72,6 +72,19 @@ ground: "The draft is ready for governance review. Review and issuance remain ou
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-27T20:40:37.757Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under development."
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
