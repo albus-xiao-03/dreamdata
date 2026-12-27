@@ -40,6 +40,19 @@ ground: "The initial framework has been generated. No approval review has been r
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-27T18:12:06.660Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The draft is ready for and under reviewing of the human owner."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
