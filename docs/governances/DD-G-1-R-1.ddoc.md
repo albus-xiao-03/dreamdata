@@ -40,6 +40,19 @@ ground: "The development policy has been drafted. No approval review has been re
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-27T20:27:03.101Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is ready for and under reviewing of the human owner."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
