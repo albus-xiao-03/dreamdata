@@ -66,6 +66,21 @@ ground: "The document is approved under the specific condition which may change 
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 4
+state: revoked
+changed_at: "2026-12-28T22:43:02.843Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Replaced by `DD-G-1-R-2`."
+related_files:
+  - relation: "requires"
+    archive: "DD-G-1-R-2"
+-->
+
 <!-- dreamdata:approval:end
 -->
 
