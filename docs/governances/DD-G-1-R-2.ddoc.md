@@ -74,6 +74,19 @@ ground: "The development policy is drafted. Formal governance review and issuanc
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-28T22:54:58.195Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document replaces `DD-G-1-R-1` and is under development."
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
