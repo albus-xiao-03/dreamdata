@@ -113,6 +113,21 @@ ground: "The document is under development."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: terminated
+changed_at: "2026-12-28T22:47:30.493Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Replaced by `DD-G-1-R-2`."
+related_files:
+  - relation: "requires"
+    archive: "DD-G-1-R-2"
+-->
+
 <!-- dreamdata:progress:end
 -->
 
