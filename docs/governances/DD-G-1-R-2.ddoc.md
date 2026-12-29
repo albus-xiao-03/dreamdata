@@ -55,6 +55,19 @@ ground: "The document is ready for and under reviewing of the human owner."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: approved
+changed_at: "2026-12-29T02:37:15.073Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is approved for `0.1.0-alpha` development. The approval may be revoked based on new findings during `0.1.0-alpha` development and shall be revoked at the end of `0.1.0-alpha` development. The document will remain active for the duration of the approval. "
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
