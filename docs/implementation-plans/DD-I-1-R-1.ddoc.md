@@ -410,6 +410,19 @@ ground: "The owner assigned plan authorship. No formal approval review of this e
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-29T17:53:48Z"
+actor:
+  type: agent
+  id: "DD:Codex:governance"
+  name: Codex
+  session_id: "01a2c007-6a1b-76a1-a573-ba9dade1a145"
+ground: "At Albus Xiao’s direction, Codex submits the exact DD-I-1-R-1 plan recorded in Git commit 3437fd54c6c1fa068e619281cb1bf7dbbf12f1ad for an approval decision on the full 0.1.0-alpha Rust Core scope, feasibility, sequencing, recovery and verification conditions under DD-S-1-R-1."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
