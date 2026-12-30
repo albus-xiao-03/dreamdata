@@ -457,6 +457,21 @@ ground: "The plan is drafted. Implementation under this plan has not begun."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: terminated
+changed_at: "2026-12-30T23:58:40.878Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The `DD-S-1-R-1` is replaced by `DD-S-1-R-2`."
+related_files:
+  - relation: "requires"
+    archive: "DD-S-1-R-2"
+-->
+
 <!-- dreamdata:progress:end
 -->
 
