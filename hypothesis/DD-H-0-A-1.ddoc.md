@@ -136,6 +136,19 @@ ground: "The release authority requested a proposal. No Approval review has been
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-30T23:07:13Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is ready for and under reviewing of the human owner."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
