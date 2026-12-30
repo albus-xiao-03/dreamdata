@@ -125,6 +125,19 @@ ground: "The Core requirements and acceptance criteria are drafted. Specificatio
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-30T23:47:33.990Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The `DreamData` `0.1.0-alpha` specified by `DD-S-1-R-2` is under development. "
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
