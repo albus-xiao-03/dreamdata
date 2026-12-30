@@ -102,6 +102,21 @@ ground: "The specification is drafted. Formal review and disposition remain outs
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: terminated
+changed_at: "2026-12-30T06:38:27Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Replaced by `DD-S-1-R-2`."
+related_files:
+  - relation: "requires"
+    archive: "DD-S-1-R-2"
+-->
+
 <!-- dreamdata:progress:end
 -->
 
