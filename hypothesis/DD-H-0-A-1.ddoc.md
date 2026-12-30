@@ -149,6 +149,19 @@ ground: "The document is ready for and under reviewing of the human owner."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: approved
+changed_at: "2026-12-30T23:31:03Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is approved for `DreamData` `0.1.0-alpha` development ONLY. The Hypothesis rules it amends are effective in `DreamData` `0.1.0-alpha` development without requiring a new revision of `DD-H-0`."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
