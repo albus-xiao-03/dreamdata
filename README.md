@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/logo.png" alt="DreamData Logo" width="200">
+  <img src="./assets/logo.png" alt="DreamData logo" width="200">
 </p>
 
 <h1 align="center">DreamData</h1>
@@ -9,788 +9,302 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-pre--development-blue" alt="Status">
-  <img src="https://img.shields.io/badge/schema-1.0.0-8A2BE2" alt="Document Schema">
-  <img src="https://img.shields.io/badge/core-Rust-orange" alt="Rust">
-  <img src="https://img.shields.io/badge/interface-Swift-F05138" alt="Swift">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+  <img src="https://img.shields.io/badge/status-Core%20design-blue" alt="Rust Core in design">
+  <img src="https://img.shields.io/badge/schema-1.0.0-8A2BE2" alt="Document schema 1.0.0">
+  <img src="https://img.shields.io/badge/core-Rust-orange" alt="Core language: Rust">
+  <img src="https://img.shields.io/badge/interface-Swift-F05138" alt="Interface language: Swift">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
----
+> [!IMPORTANT]
+> **Core in design.** This repository contains the document language, governance, specifications, and an implementation plan.
+>
+> The Rust Core, agent skills, and production Swift interface are planned. There is no installable Core build on `main` yet.
+
+[Worked example](#worked-example) · [Document language](#document-language) · [Architecture](#architecture) · [Git and archival](#git-and-archival) · [Governance](#governance) · [Roadmap](#roadmap)
 
 ## Overview
 
-**DreamData** is an engineering document system designed to organize, validate, review, and preserve information generated throughout AI-assisted software development.
+**DreamData** gives engineering teams a way to trace a requirement through revisions, review findings, implementation plans, and verification evidence.
 
-AI coding agents can generate specifications, implementation plans, design documents, review findings, and verification reports significantly faster than human developers can comfortably examine them.
+An AI coding agent can rewrite a specification faster than a reviewer can read it. When a requirement moves, changes, or disappears, which parts of the implementation plan still apply? Which tests need another look?
 
-As development continues across multiple agents, repositories, and sessions, maintaining the relationships between these documents becomes increasingly difficult.
+DreamData gives each document version and each declared entry an address. Authors record relationships between those addresses in Markdown.
 
-Consider the following change in a specification containing several thousand lines.
+The planned Rust Core will use them to compare revisions, identify affected work, and reconstruct what a project required at a particular Git commit.
 
-```diff
-- The parser MAY reject duplicate keys.
-+ The parser MUST reject duplicate keys.
+## Worked example
+
+**Does a test planned for one revision cover the next?**
+
+DreamData's Rust Core specification changed while its implementation plan was awaiting review. The requirement kept its entry code. The acceptance criterion changed.
+
+1. [Specification R1](./docs/specifications/DD-S-1-R-1.ddoc.md#decide-the-push-as-a-unit) required the Core to accept or reject all reference updates received in a Git push together.
+2. [Implementation plan R1](./docs/implementation-plans/DD-I-1-R-1.ddoc.md#decide-the-push-as-a-unit) maps that requirement to a planned test for competing pushes and interrupted publication.
+3. The [R2 draft](./docs/specifications/DD-S-1-R-2.ddoc.md#decide-the-push-as-a-unit) keeps the code `Receive-Req-1` and explicitly includes document registrations in the same atomic decision.
+
+These entries come from the plan's `related_files` list.
+
+```yaml
+  - relation: plans
+    archive: "DD-S-1-R-1#Receive-Req-1"
+  - relation: requires
+    archive: "DD-S-1-R-1#Receive-Crit-1"
+  - relation: prescribes
+    archive: "DD-S-1-R-1#Receive-Req-1"
 ```
 
-A single word changes an optional behavior into a binding requirement.
+The [R2 acceptance criterion](./docs/specifications/DD-S-1-R-2.ddoc.md#race-and-interrupt-pushes) distinguishes two cases.
 
-Understanding the engineering significance of this change requires answering several questions.
+| Case | Expected result under R2 |
+| --- | --- |
+| Two otherwise valid pushes race to introduce the same document identity in separate commits | Exactly one introduction succeeds |
+| Two compatible Git references share the same introducing commit | Both references can point to history containing a single registration |
 
-- Which review finding prompted the change?
-- Who proposed the amendment?
-- Who authorized its adoption?
-- Which revision incorporated the amendment?
-- Which implementation plan undertook the new requirement?
-- What evidence establishes that the implementation satisfies it?
+**The plan still targets R1.**
 
-DreamData is designed to preserve the information necessary to answer these questions across document revisions, development environments, and AI coding agent sessions.
+In its raw source, `ScopeReceive-Map-1` points to `Acceptance-Check-33`. That planned check addresses competing pushes and interruptions. A reviewer still needs to assess whether the plan covers both R2 cases.
 
-The project is designed around four fundamental principles.
+These document-level links record the plan's original basis. The specification's successor leaves those links intact.
 
-- **Readability** — Engineering documents remain accessible to human readers through conventional Markdown and dedicated native interfaces.
-- **Traceability** — Requirements, decisions, findings, amendments, implementations, and verification evidence retain identifiable relationships.
-- **Integrity** — Historical content, document identities, and recorded decisions remain preserved throughout development.
-- **Enforcement** — Document structures, relationships, and applicable engineering workflows follow explicitly defined and machine-verifiable requirements.
+```mermaid
+flowchart TD
+    Plan["DD-I-1-R-1 · Plan"] -->|follows| Old["DD-S-1-R-1 · Revoked specification"]
+    New["DD-S-1-R-2 · Draft specification"] -->|supersedes| Old
+    New -->|references| Proposal["DD-H-0-A-1 · Proposal"]
+    Proposal -->|proposes| Base["DD-H-0-R-1 · Universal rules"]
+    New -->|follows| Base
+```
 
-> [!IMPORTANT]
-> DreamData is currently in pre-development.
-> The foundational Hypotheses and project governance documents have been approved.
-> A temporary native macOS review application is operational.
-> The production Rust core, agent skills, and native user interface remain planned.
+## Document language
+
+A DreamData file ends in `.ddoc.md`. Open it in a Markdown viewer to read the document. Open the raw source to inspect the structured declarations embedded in HTML comments.
+
+The declarations identify the document, its relationships, its status histories, and its sections and entries. Markers connect each declared node to an exact passage in the source.
+
+### Document and entry identities
+
+In `DD-S-1-R-2.ddoc.md`, `DD` identifies the project, `S-1` identifies specification family 1, and `R-2` identifies its second revision.
+
+Eligible families have independently numbered series for revisions (`R`), comments and reviews (`C`), and amendment proposals (`A`).
+
+A higher number alone does not establish replacement. The successor records that relationship with `supersedes`.
+
+| Address | Meaning |
+| --- | --- |
+| `DD-S-1#Receive-Req-1` | Logical requirement across revisions |
+| `DD-S-1-R-1#Receive-Req-1` | Exact R1 requirement targeted by the plan |
+| `DD-S-1-R-2#Receive-Req-1` | Corresponding requirement in R2 |
+
+An entry keeps its code when it moves to another section.
+
+A logical address helps readers follow it across revisions. Every `related_files` target must pin an exact version and may select a declared node within it.
+
+### Reviews, amendments, and evidence
+
+A reviewer can record a finding without editing the document under review. An amendment can propose several changes, and the receiving revision can identify exactly which changes it adopts.
+
+In the [amendment example](./hypothesis/DD-H-1-R-1.ddoc.md#find-a-weak-comparison), a reviewer observes that replacing a database row can leave the row count unchanged.
+
+The amendment proposes comparing full snapshots and measuring performance. The owner authorizes only the snapshot comparison. The revised plan records that specific change with `incorporates`.
+
+| Archive relationship | What the target identifies |
+| --- | --- |
+| `follows` | Governing authority |
+| `requires` | A prerequisite |
+| `references` | Information supplied for context |
+| `elaborates` | Material explained in greater detail |
+| `derives` | Origin of adopted content |
+| `supersedes` | A predecessor being replaced |
+| `reviews` | The document assessed by a review |
+| `proposes` | The baseline an amendment would change |
+| `answers` | A request, question, or finding addressed |
+| `incorporates` | Amendment material actually adopted |
+| `plans` | An obligation the author plans to implement |
+| `prescribes` | A target selected for verification |
+| `verifies` | A target actually checked, regardless of outcome |
+| `cites` | Evidence supporting a claim |
+
+### Approval and progress
+
+Each version has two independently numbered event histories.
+
+| History | Question | Initial state |
+| --- | --- | --- |
+| Approval | What decision has been made about this exact version? | `unreviewed` |
+| Progress | How far has the work described by this version advanced? | `drafted` |
+
+The last valid event in each history determines its current state.
+
+An approved verification report can accurately document a failed test. The test result remains a failure.
+
+For an eligible non-Hypothesis document, each authorized update appends one event to one history, preserving every earlier byte. Updates to the same file are serialized across both histories.
+
+DreamData reserves Hypotheses (`H`) for its releases. A release freezes the entire Hypothesis, including both histories. Any change requires a new release and a fresh archive identity.
 
 ## Architecture
 
-DreamData is designed around a common document language and three primary software components.
+The proposed `dreamdata-core` library, command-line interface, and native bindings would share a single Rust implementation of the document rules.
 
-| Component | Language / Format | Responsibility |
-| --- | --- | --- |
-| Document Language | Annotated Markdown | Document identity, structure, relationships, and lifecycle |
-| Core Engine | Rust | Parsing, validation, indexing, version management, and archival operations |
-| Agent Skills | Agent-specific skills | Document generation, maintenance, and development workflows |
-| Native Interface | Swift / SwiftUI | Document navigation, rendering, comparison, and human review |
+The Core would apply deterministic rules. Given identical inputs and evaluation context, it must produce identical decisions.
+
+AI models, embeddings, and agent runtimes are excluded from the Core.
+
+| Component | Planned responsibility |
+| --- | --- |
+| Rust Core | Parse and validate documents, resolve relationships, manage Git and archival storage, and answer historical queries |
+| Agent skills | Help coding agents author, review, and maintain documents |
+| Swift and SwiftUI interface | Present exact sources, compare revisions, navigate relationships, and support authorized decisions |
+
+Reviewers could save their place in an exact snapshot and see which entries moved or changed in a later revision.
+
+A checkpoint records reading progress for that snapshot. It grants no approval or review credit on another snapshot.
+
+## Git and archival
+
+The [Rust Core R2 draft](./docs/specifications/DD-S-1-R-2.ddoc.md) proposes a native Git service with one authoritative repository per registered project.
+
+Project activation would create a managed repository from an authorized source and configure a `dreamdata` remote in the original repository.
+
+Contributors would use ordinary Git clients over HTTPS. The Core would leave an existing `origin` untouched and require no separate Git installation on the server.
+
+### Accepting shared history
+
+Shared documents would enter the archive through initial project activation or an accepted Git push.
+
+Previews and document management calls cannot register a shared document independently.
 
 ```mermaid
 flowchart TD
-    Human["Human Developer"]
-
-    subgraph Agents["AI Coding Agents"]
-        Codex["OpenAI Codex"]
-        Claude["Claude Code"]
-        Antigravity["Google Antigravity"]
-    end
-
-    Skills["DreamData Agent Skills"]
-    Interface["Native Interface · Swift"]
-
-    subgraph Engine["DreamData Core · Rust"]
-        Parser["Document Parser"]
-        Validator["Validation Engine"]
-        Index["Document and Relationship Index"]
-        Archive["Archive Management"]
-    end
-
-    subgraph Storage["Persistent Storage"]
-        Documents["Annotated Markdown"]
-        History["Version History"]
-        Database["SQL Database"]
-    end
-
-    Human <--> Interface
-
-    Codex <--> Skills
-    Claude <--> Skills
-    Antigravity <--> Skills
-
-    Skills <--> Engine
-    Interface <--> Engine
-
-    Parser <--> Documents
-    Parser --> Validator
-    Validator --> Index
-    Index <--> Database
-    Archive <--> History
-    Archive <--> Documents
+    Initial["Initial project history"] --> Validate
+    Push["Git push over HTTPS"] --> Validate
+    Validate["Check history, documents and authority"] --> Preserve["Stage and verify archive copies"]
+    Preserve --> Decide{"Accept as one unit?"}
+    Decide -->|No| Prior["Keep previous accepted state"]
+    Decide -->|Yes| Publish["Publish one recoverable snapshot"]
+    Publish --> Git["Managed Git history"]
+    Publish --> Archive["Independent archive"]
+    Publish --> SQL["Rebuildable SQL indexes"]
 ```
 
-The diagram represents the intended architecture. Detailed component contracts and implementation boundaries will be established through their corresponding specifications.
+The Core would examine the entire proposed history, including intermediate commits and every merge parent.
 
-### Document Language
+It would reject non-fast-forward rewrites of accepted branch history, even for code-only changes.
 
-The DreamData document language establishes a common representation for engineering records.
+One decision would cover every reference update received in a push, even when the client does not request an atomic push.
 
-Documents use the nested file extension `.ddoc.md` and remain readable through conventional Markdown viewers.
+On acceptance, Git references, document registrations, archive records, and matching query results would become visible together.
 
-Machine-readable declarations are embedded in HTML comments within the original Markdown source.
+If the connection drops before a reply arrives, the outcome is uncertain to the caller. The Core must resolve it from the durable record before a retry can duplicate an operation.
 
-These declarations describe the document's identity, classification, structure, semantic entries, relationships, and recorded lifecycle.
+Losing the reply cannot undo acceptance.
 
-The document language remains independent of any particular coding agent, rendering engine, or storage implementation.
+### When protection begins
 
-### Core Engine
+The approved [DD-H-0-R-1](./hypothesis/DD-H-0-R-1.ddoc.md#content-versions) protects content from generation, including drafts.
 
-The DreamData core is planned as a native Rust implementation responsible for interpreting and managing DreamData documents.
+It leaves open the exact point at which preliminary authoring becomes generation. Changing protected content requires a fresh archive identity.
 
-Its intended responsibilities include:
+[DD-H-0-A-1](./hypothesis/DD-H-0-A-1.ddoc.md) is an unreleased proposal from DreamData's release authority.
 
-- Parsing annotated Markdown sources.
-- Validating document structures and metadata.
-- Applying document-specific content profiles.
-- Resolving document and entry references.
-- Maintaining document and relationship indexes.
-- Validating lifecycle transitions.
-- Preserving historical document versions.
-- Managing archival and retrieval operations.
-- Providing structured access to document history.
+It would define generation for eligible new non-Hypothesis versions as the Core's first durable acceptance of their exact introductory source and initial histories.
 
-The core is intended to provide consistent document semantics across human-facing applications and AI coding agent integrations.
-
-### Agent Skills
-
-DreamData agent skills are intended to enable AI coding agents to participate in a common document-oriented development workflow.
-
-Their responsibilities include:
-
-- Generating documents under the applicable governance.
-- Selecting the appropriate document classification and content profile.
-- Maintaining explicit relationships between engineering records.
-- Preserving document identities and historical content.
-- Producing independent reviews and amendment proposals.
-- Recording development progress and verification results.
-- Organizing development workspaces.
-
-Agent-specific integrations may vary according to the capabilities and execution environments of individual coding agents.
-
-The underlying document requirements remain consistent across providers.
-
-### Native Interface
-
-The production native interface is planned as a Swift and SwiftUI application for human interaction with DreamData documents.
-
-Its intended capabilities include:
-
-- Native Markdown rendering.
-- Metadata-driven document presentation.
-- Hierarchical document navigation.
-- Context and entry filtering.
-- Cross-document reference navigation.
-- Revision comparison.
-- Inline review comments.
-- Approval and Progress history inspection.
-- Human-authorized lifecycle operations.
-- Access to archived engineering records.
-
-The interface is designed to reduce the effort required to examine extensive engineering documents while retaining access to their exact original sources.
-
-## Document Language
-
-### Archive Identity
-
-Every DreamData document receives an explicit archive identity.
-
-A typical document filename may take the following form.
-
-```text
-DD-S-1-R-3.ddoc.md
-```
-
-| Component | Meaning |
+| Stage | Proposed behavior |
 | --- | --- |
-| `DD` | Project — DreamData |
-| `S` | Top class — Specification |
-| `1` | Specification family number |
-| `R` | Second class — Revision |
-| `3` | Revision number |
-| `.ddoc.md` | DreamData document extension |
+| Authoring | Correct a new candidate repeatedly under one unused identity. Saving, previewing, or committing locally reserves no identity. |
+| Self-review | Complete review before submission and keep intermediate drafts out of the submitted history. |
+| Shared acceptance | Register the version when the Core accepts its introduction during project activation or a push. |
+| Rejection | Preserve the previous accepted state. The rejected submission creates no registration. |
+| Local Only (`L`) | Register offline in local custody. Keep these records and their companions out of Git and routine publication. |
 
-The first three components identify the document family.
+Under this rule, each eligible shared identity would have exactly one introducing commit across all branches.
 
-The remaining two components identify a particular series and its independently allocated number within that family.
+That commit would add only the document and have one parent, except at the repository root.
 
-A specification family may contain multiple independently identifiable documents.
+Each later status append would occupy its own single-parent commit. Several compliant commits could travel together in one push.
 
-```text
-DD-S-1-R-1.ddoc.md    Original specification
-DD-S-1-C-1.ddoc.md    Independent review
-DD-S-1-A-1.ddoc.md    Amendment proposal
-DD-S-1-R-2.ddoc.md    Revised specification
-DD-S-1-C-2.ddoc.md    Subsequent review
-```
+**Registration protects the source.**
 
-Explicit relationships establish which documents were reviewed, which changes were proposed, and which amendments were incorporated.
+A conforming draft could enter the archive while still `unreviewed`. Acceptance alone grants no approval or permission to begin implementation.
 
-Document classification numbers, schema versions, development milestones, and product release versions follow independent numbering systems.
+> [!IMPORTANT]
+> The registration rule requires an authorized DreamData release that adopts it with compatible governing documents.
+>
+> Approving the proposal or the specification alone cannot activate it. Previously generated versions retain their original protection.
 
-### Document Classification
+### Retirement and historical reconstruction
 
-DreamData defines a common classification system for engineering documents.
+R2 would allow a project to retire an eligible shared document from a specific development tree after authorizing removal and verifying independent retrieval.
 
-| Top Class | Classification | Responsibility |
+Retirement takes effect with the accepted removal commit. It requires no successor, preserves both histories, and leaves the identity reserved.
+
+The draft's [historical reconstruction test](./docs/specifications/DD-S-1-R-2.ddoc.md#reconstruct-a-file-absent-at-the-first-visible-tip) proposes four commits in a single push under rules that permit this sequence.
+
+| Commit | Change | Expected state of the first document |
 | --- | --- | --- |
-| `H` | Hypothesis | Foundational DreamData document governance |
-| `S` | Specification | Required behavior and acceptance criteria |
-| `I` | Implementation Plan | Implementation obligations, sequencing, and verification |
-| `D` | Design Document | Design decisions, constraints, and trade-offs |
-| `T` | Test Plan | Verification procedures and expected observations |
-| `V` | Verification Report | Actual execution results and conclusions |
-| `O` | Operational Guide | Operational procedures and recovery |
-| `G` | Governance Document | Authority, obligations, compliance, and change control |
-| `P` | Prompt Document | Reusable instructions and execution boundaries |
-| `N` | Notes | Observations, investigations, and decisions |
-| `E` | Evidence Record | Supporting material and its provenance |
-| `L` | Local Only | Environment-local work and handoff records |
+| `C1` | Introduce a document | Present and `unreviewed` |
+| `C2` | Request approval review | Present and `pending` |
+| `C3` | Add a second document that references an entry in the first | Present and referenced |
+| `C4` | Retire the first document | Absent from this tree, still `pending` and retrievable |
 
-Each eligible document family supports three independently numbered series.
+The final tree contains no copy of the first document.
 
-| Second Class | Classification | Responsibility |
-| --- | --- | --- |
-| `R` | Revision | Actual document content |
-| `C` | Comments | Independent assessment and review findings |
-| `A` | Amendment | Proposed changes awaiting disposition |
+The proposed test simulates losing the original repository, the managed repository, and all derived indexes.
 
-The `H` classification is reserved for DreamData releases and follows additional creation and preservation restrictions.
+The independent archive must still reproduce the exact source and histories at each commit and resolve the surviving reference.
 
-### Document Structure
-
-DreamData documents follow an explicitly declared source structure.
-
-| Region | Responsibility |
-| --- | --- |
-| Archive | Identity, classification, ownership, purpose, and relationships |
-| Status | Independent Approval and Progress histories |
-| Declaration Table | Contexts, entry definitions, structural nodes, and semantic identities |
-| Additional Metadata | Optional structured annotations |
-| Body | Human-readable Markdown associated with declared nodes |
-
-Structural and semantic nodes are declared before their appearance in the document body.
-
-Each declared node corresponds to an identifiable source span.
-
-This allows DreamData to associate rendered content with its original source, resolve references, and validate structural consistency.
-
-### Entry Identity
-
-DreamData extends document traceability to individual semantic entries.
-
-A requirement, decision, finding, or verification criterion may receive its own stable identity.
-
-For example, a parser requirement may be identified as follows.
-
-```text
-Parser-Req-1
-```
-
-| Field | Value | Responsibility |
-| --- | --- | --- |
-| `context` | `Parser` | Logical subject |
-| `entry` | `Req` | Declared entry type |
-| `number` | `1` | Identity within the context and entry type |
-| `parent` | Declared node | Structural placement |
-
-Logical identity and structural placement are independent.
-
-An entry may move between sections in a subsequent revision while retaining its logical identity.
-
-| Reference | Resolution |
-| --- | --- |
-| `DD-S-1#Parser-Req-1` | Logical requirement across revisions |
-| `DD-S-1-R-3#Parser-Req-1` | Exact requirement in revision 3 |
-| `DD-S-1-R-4#Parser-Req-1` | Exact requirement in revision 4 |
-
-This distinction allows reviewers to follow the evolution of a requirement while preserving the exact wording applicable to an earlier decision.
-
-## Document Relationships
-
-DreamData establishes explicit, directional relationships between engineering records.
-
-Each relationship carries a defined responsibility.
-
-| Relationship | Meaning |
-| --- | --- |
-| `follows` | Identifies governing authority |
-| `requires` | Identifies a prerequisite |
-| `references` | Identifies informational material |
-| `elaborates` | Provides additional detail about existing material |
-| `plans` | Undertakes identified implementation obligations |
-| `prescribes` | Defines verification procedures for identified targets |
-| `verifies` | Records verification performed against a target |
-| `reviews` | Identifies the subject of an independent assessment |
-| `proposes` | Identifies the baseline of an amendment |
-| `answers` | Responds to a request, question, or finding |
-| `incorporates` | Identifies amendment material actually adopted |
-| `supersedes` | Identifies an actual predecessor being replaced |
-| `derives` | Identifies the origin of adopted material |
-| `cites` | Identifies supporting evidence |
-
-Relationships are recorded by their originating document and resolve to exact archive identities or declared nodes.
-
-Incoming relationships can subsequently be derived from these records.
-
-A typical engineering workflow may establish the following relationship graph.
-
-```mermaid
-flowchart TD
-    S1["Specification · R1"]
-    C1["Independent Review · C1"]
-    A1["Amendment Proposal · A1"]
-    S2["Specification · R2"]
-    I1["Implementation Plan"]
-    T1["Test Plan"]
-    V1["Verification Report"]
-    E1["Evidence Record"]
-
-    C1 -->|reviews| S1
-    A1 -->|answers| C1
-    A1 -->|proposes| S1
-
-    S2 -->|incorporates| A1
-    S2 -->|supersedes| S1
-
-    I1 -->|plans| S2
-    T1 -->|prescribes| S2
-
-    V1 -->|follows| T1
-    V1 -->|verifies| S2
-    V1 -->|cites| E1
-```
-
-The relationship graph allows DreamData to preserve the distinction between proposed changes, authorized decisions, adopted content, implementation obligations, and observed verification results.
-
-## Review and Amendment Workflow
-
-Independent reviews and amendment proposals are first-class engineering records within DreamData.
-
-A reviewer can identify a defect without modifying the document under review.
-
-A separate amendment can propose one or more changes addressing that finding.
-
-The responsible authority can evaluate those changes individually and authorize their adoption into a subsequent revision.
-
-### Partial Adoption
-
-Consider an implementation plan that verifies the preservation of a database by comparing its row count before and after a rejected operation.
-
-An independent reviewer identifies that replacing one row with another could leave the total row count unchanged.
-
-An amendment proposes two changes.
-
-| Change | Proposal |
-| --- | --- |
-| `Import-Chg-1` | Replace the row-count comparison with complete snapshot comparison |
-| `Import-Chg-2` | Introduce a separate performance measurement |
-
-The owner authorizes only the first change.
-
-```mermaid
-flowchart TD
-    Original["Implementation Plan · R1"]
-    Finding["Review Finding · Import-F-1"]
-
-    subgraph Amendment["Amendment Proposal · A1"]
-        Change1["Import-Chg-1"]
-        Change2["Import-Chg-2"]
-    end
-
-    Decision["Owner Decision"]
-    Revised["Implementation Plan · R2"]
-    Outstanding["Unadopted Change"]
-
-    Finding -->|reviews| Original
-    Amendment -->|proposes| Original
-    Amendment -->|answers| Finding
-
-    Change1 --> Decision
-    Change2 --> Decision
-
-    Decision -->|Authorized| Revised
-    Decision -->|Outside adopted scope| Outstanding
-
-    Revised -->|supersedes| Original
-    Revised -->|incorporates| Change1
-```
-
-The receiving revision records the exact amendment material incorporated into its content.
-
-```yaml
-related_files:
-  - relation: supersedes
-    archive: DEMO-I-1-R-1
-  - relation: plans
-    archive: "DEMO-S-1-R-1#Import-Req-1"
-  - relation: requires
-    archive: "DEMO-D-1-R-1#Import-Choice-1"
-  - relation: incorporates
-    archive: "DEMO-I-1-A-1#Import-Chg-1"
-```
-
-The original implementation plan, independent review, amendment proposal, and receiving revision retain their respective identities.
-
-The second proposal remains outside the adopted revision.
-
-Subsequent verification can independently establish whether the adopted change was implemented and whether its behavior satisfies the applicable requirements.
-
-The complete illustrative workflow is documented in the [Hypothesis Appendix](./hypothesis/DD-H-1-R-1.ddoc.md#find-a-weak-comparison).
-
-## Document Lifecycle
-
-### Independent Status Histories
-
-DreamData maintains two independent dimensions of document status.
-
-| History | Responsibility |
-| --- | --- |
-| Approval | Records decisions concerning the exact document version |
-| Progress | Records the progress of the work associated with that version |
-
-Each history maintains its own ordered sequence of events.
-
-#### Approval
-
-```mermaid
-stateDiagram-v2
-    [*] --> unreviewed
-    unreviewed --> pending
-
-    pending --> approved
-    pending --> rejected
-    pending --> withdrawn
-
-    approved --> revoked
-
-    rejected --> pending
-    withdrawn --> pending
-    revoked --> pending
-```
-
-#### Progress
-
-```mermaid
-stateDiagram-v2
-    [*] --> drafted
-
-    drafted --> active
-    drafted --> terminated
-
-    active --> paused
-    active --> blocked
-    active --> finished
-    active --> terminated
-
-    paused --> active
-    paused --> terminated
-
-    blocked --> active
-    blocked --> terminated
-
-    finished --> [*]
-    terminated --> [*]
-```
-
-These diagrams describe the permitted direct transitions for eligible non-H documents under the current governance.
-
-Each transition remains subject to its applicable authorization, decision grounds, and document-specific criteria.
-
-Approval and Progress can represent different aspects of the same engineering activity.
-
-| Approval | Progress | Example |
-| --- | --- | --- |
-| `pending` | `drafted` | A generated document awaits review |
-| `approved` | `active` | An approved implementation plan is being executed |
-| `approved` | `paused` | Authorized work has been temporarily suspended |
-| `approved` | `blocked` | Authorized work is waiting for a prerequisite |
-| `approved` | `finished` | The approved undertaking has been completed |
-
-A verification report describing a failed test may also receive approval when its observations and conclusions are accurate.
-
-### Event History
-
-Each status event records the circumstances of an individual decision or transition.
-
-Required information includes:
-
-- Independent sequence number.
-- Resulting state.
-- UTC timestamp.
-- Actor identity.
-- Decision or transition grounds.
-- Applicable supporting relationships.
-
-Every required intermediate transition must occur and be recorded independently.
-
-The current state of each history is derived from its final valid event.
-
-## Document Integrity
-
-### Immutable Content
-
-Generating a DreamData document establishes its content under a specific archive identity.
-
-Subsequent content changes require a new eligible revision.
-
-This requirement applies to approved documents, drafts, independent reviews, amendment proposals, and Local Only records.
-
-Historical versions remain available for inspection and reference.
-
-### Append-Only Status Operations
-
-Eligible documents permit controlled status updates.
-
-Each authorized operation appends one genuine event to one selected history while preserving all previously recorded material.
-
-```mermaid
-flowchart TD
-    Request["Status Update Request"]
-    Source["Load Existing Source"]
-    Validate{"Valid and Authorized?"}
-    Reject["Reject Operation"]
-    Append["Insert One Status Event"]
-    Preserve{"Original Bytes Preserved?"}
-    Save["Save Updated Source"]
-    Unchanged["Retain Original Source"]
-
-    Request --> Source
-    Source --> Validate
-
-    Validate -->|No| Reject
-    Validate -->|Yes| Append
-
-    Append --> Preserve
-
-    Preserve -->|Yes| Save
-    Preserve -->|No| Reject
-
-    Reject --> Unchanged
-```
-
-The governing requirements prohibit:
-
-- Rewriting previously recorded events.
-- Skipping required intermediate transitions.
-- Combining multiple transitions into one operation.
-- Concurrent status appends to the same document.
-- Modifying immutable content through a status operation.
-- Replacing historical actor attribution.
-
-A necessary historical correction requires a fresh eligible document identity and an explicit relationship to the original record.
-
-### Hypothesis Protection
-
-Hypotheses establish the foundational governance of DreamData.
-
-A DreamData release fixes the complete contents of each supplied Hypothesis, including its Approval and Progress histories.
-
-Users may read and reference existing Hypotheses.
-
-Changes to released Hypotheses require a new DreamData release and a fresh archive identity.
-
-### Local Only Material
-
-The `L` classification supports temporary work, environment-local records, and authorized development handoffs.
-
-Local Only documents and their companions remain excluded from routine publication, repository commits, and automatic remote ingestion.
-
-Material promoted into a shared document must be self-contained and independently usable.
-
-The original local record remains preserved.
-
-## Document Database and Archival
-
-DreamData is intended to combine version-aware document storage with structured relational queries.
-
-The planned storage architecture includes:
-
-- Original annotated Markdown sources.
-- Historical document versions.
-- Document and entry identities.
-- Typed relationship records.
-- Independent lifecycle histories.
-- Version-aware document comparison.
-- Structured validation results.
-- Archival and retrieval operations.
-
-A Git-style workspace is intended to provide familiar version management operations for developers and coding agents.
-
-SQL-backed storage is intended to support structured queries across documents, relationships, and historical records.
-
-Potential queries include:
-
-- Which requirements have no associated implementation plan?
-- Which findings remain unresolved?
-- Which amendment changes were incorporated into a particular revision?
-- Which implementation plans depend on superseded specifications?
-- Which verification reports establish coverage of a particular requirement?
-- Which decisions were applicable when a development activity occurred?
-
-The original annotated Markdown remains the authoritative document source.
-
-Indexes, rendered views, and derived relationship graphs must remain consistent with their corresponding archived sources.
-
-Longer-term archival objectives include preserving development environments, original user prompts, and their associated engineering outputs.
+All four commits share one acceptance decision. If preservation fails, none of them may be published.
 
 ## Governance
 
-DreamData uses its own document language to define its foundational rules and project development requirements.
+These tables summarize the histories recorded on `main` as of December 30, 2026.
 
-### Hypotheses
+The source documents retain the full decisions and their grounds.
 
-The Hypothesis documents establish the universal and document-specific governance of the DreamData language.
+### Approved documents
 
-| Document | Responsibility |
-| --- | --- |
-| [DD-H-0-R-1](./hypothesis/DD-H-0-R-1.ddoc.md) | Universal document structure, syntax, classification, metadata, identity, references, status histories, and preservation |
-| [DD-H-1-R-1](./hypothesis/DD-H-1-R-1.ddoc.md) | Document-specific templates, content obligations, relationships, lifecycle requirements, and conformance criteria |
+| Document | Scope | Approval | Progress |
+| --- | --- | --- | --- |
+| [DD-H-0-R-1](./hypothesis/DD-H-0-R-1.ddoc.md) | Universal document structure and syntax | `approved` | `finished` |
+| [DD-H-1-R-1](./hypothesis/DD-H-1-R-1.ddoc.md) | Document templates and obligations | `approved` | `active` |
+| [DD-G-0-R-1](./docs/governances/DD-G-0-R-1.ddoc.md) | Project authority, decisions, and release governance | `approved` | `active` |
+| [DD-G-1-R-2](./docs/governances/DD-G-1-R-2.ddoc.md) | Development, repository operations, testing, and handoff | `approved` | `active` |
 
-The universal Hypothesis establishes the shared document language.
+The Hypotheses define the language. Project governance applies to DreamData's own development.
 
-The document-specific Hypothesis defines how that language applies to individual engineering activities and document classifications.
+The approval of `DD-G-1-R-2` covers `0.1.0-alpha` development. Its requirement of one logical change to one file per development commit applies to work on DreamData itself.
 
-### Project Governance
+### Proposals, plans, and earlier revisions
 
-DreamData maintains a separate project governance hierarchy under the applicable Hypotheses.
+| Document | Scope | Approval | Progress |
+| --- | --- | --- | --- |
+| [DD-H-0-A-1](./hypothesis/DD-H-0-A-1.ddoc.md) | Proposed registration rule | `unreviewed` | `drafted` |
+| [DD-S-1-R-2](./docs/specifications/DD-S-1-R-2.ddoc.md) | Rust Core successor specification | `unreviewed` | `drafted` |
+| [DD-I-1-R-1](./docs/implementation-plans/DD-I-1-R-1.ddoc.md) | Implementation plan targeting `DD-S-1-R-1` | `pending` | `drafted` |
+| [DD-S-1-R-1](./docs/specifications/DD-S-1-R-1.ddoc.md) | Earlier Rust Core specification | `revoked` | `terminated` |
+| [DD-G-1-R-1](./docs/governances/DD-G-1-R-1.ddoc.md) | Earlier development policy | `revoked` | `terminated` |
 
-| Document | Responsibility |
-| --- | --- |
-| [DD-G-0-R-1](./docs/governances/DD-G-0-R-1.ddoc.md) | Project-wide authority, delegation, decision history, accountability, verification, and release governance |
-| [DD-G-1-R-1](./docs/governances/DD-G-1-R-1.ddoc.md) | Development workspaces, repository operations, implementation, dependencies, testing, document integrity, and handoff |
+## Roadmap
 
-Project governance establishes the responsibilities and operating requirements applicable to DreamData's own development.
+The document schema is `1.0.0`. The experimental product target is `0.1.0-alpha`.
 
-Other projects using the DreamData document language may establish their own project governance within the boundaries of the applicable Hypotheses.
+Product release qualification requires a separate decision.
 
-## Architectural Boundaries
-
-DreamData separates document interpretation, storage, authoring assistance, presentation, and decision authority into distinct responsibilities.
-
-| Responsibility | Component / Authority |
-| --- | --- |
-| Universal document syntax | `DD-H-0` |
-| Document-specific content requirements | `DD-H-1` |
-| Project authority and release decisions | `DD-G-0` |
-| Development procedures | `DD-G-1` |
-| Markdown parsing | Rust core |
-| Structural validation | Rust core |
-| Reference resolution | Rust core |
-| Lifecycle transition validation | Rust core |
-| Document indexing and archival | Rust core |
-| Structured relationship queries | Document database |
-| AI-assisted document generation | Agent skills |
-| Agent development workflows | Agent skills |
-| Document rendering and navigation | Native interface |
-| Interactive comparison and review | Native interface |
-| Approval and delegated decisions | Authorized decision maker |
-| DreamData release authorization | Project owner |
-
-Machine validation establishes conformity with the requirements that can be evaluated from the available source and evidence.
-
-Human decisions, substantive engineering judgments, and operational authorization retain their respective authority requirements.
-
-## Pre-development
-
-### `dreamdata-predev`
-
-A temporary native macOS application has been developed to support the review of DreamData's own engineering documents during pre-development.
-
-The application is implemented using Swift and SwiftUI.
-
-Its established capabilities include:
-
-- Native Markdown rendering.
-- Document outline navigation.
-- Full-text search.
-- Context and entry filtering.
-- Archive metadata inspection.
-- Independent Approval and Progress history inspection.
-- Cross-document reference navigation.
-- Exact source inspection and quotation.
-- Structural validation and diagnostics.
-
-The prototype provides a practical environment for evaluating DreamData's document language and human review requirements.
-
-Its validation coverage is limited to the supported governance requirements and the information available in the selected document snapshot.
-
-The production native interface is a separate development undertaking.
-
-## Development Status
-
-DreamData is currently in pre-development.
-
-The foundational governance has been approved for experimental adoption under the intended `0.1.0-alpha` release.
-
-### Governance Status
-
-| Document | Approval | Progress |
+| Specification family | Deliverable | Status |
 | --- | --- | --- |
-| `DD-H-0-R-1` | Approved | Finished |
-| `DD-H-1-R-1` | Approved | Active |
-| `DD-G-0-R-1` | Approved | Active |
-| `DD-G-1-R-1` | Approved | Active |
+| `DD-S-1` | Rust Core, Git service, archive, and review tools | R2 specification drafted |
+| `DD-S-2` | Agent skills for authoring and maintaining documents | Planned |
+| `DD-S-3` | Production Swift and SwiftUI application | Planned |
 
-Approval establishes acceptance of the applicable document revision.
+The separate macOS prototype `dreamdata-predev` supports navigation, search, source inspection, and review of both status histories. Its source is outside this checkout.
 
-Detailed examination and additional verification may continue independently under the corresponding Progress history.
+### ORBITAL integration
 
-> [!NOTE]
-> The current document schema is `1.0.0`.
-> The intended experimental product release is `0.1.0-alpha`.
-> Schema compatibility, document approval, verification completion, and product release qualification are evaluated independently.
+[ORBITAL](https://github.com/albus-xiao-03/orbital) uses DreamData's document format for its governance drafts.
 
-### Development Roadmap
+Future integration could connect an agent's assignment to the exact specification, review findings, implementation plan, and verification evidence behind it.
 
-The initial production development sequence consists of three planned specifications.
-
-| Specification | Deliverable | Status |
-| --- | --- | --- |
-| `DD-S-1-R-1` | Rust core engine | Planned |
-| `DD-S-2-R-1` | Agent skills | Planned |
-| `DD-S-3-R-1` | Production native user interface | Planned |
-
-#### `DD-S-1-R-1` — Rust Core Engine
-
-Establish the core document processing infrastructure and the common implementation of DreamData's document semantics.
-
-The intended scope includes parsing, validation, relationship resolution, lifecycle management, and the foundations of version-aware archival storage.
-
-#### `DD-S-2-R-1` — Agent Skills
-
-Establish the agent-facing capabilities required to generate, maintain, review, and manage DreamData documents across AI-assisted development workflows.
-
-#### `DD-S-3-R-1` — Native User Interface
-
-Establish the production human-facing application for document reading, navigation, comparison, review, and authorized lifecycle operations.
-
-Detailed requirements, implementation boundaries, and acceptance criteria will be established through the corresponding specifications.
-
-Installation instructions, configuration references, and operational documentation will be provided as implementation progresses.
-
-## Integration with ORBITAL
-
-DreamData is designed as an independent engineering document system with planned integration into [ORBITAL](https://github.com/albus-xiao-03/orbital).
-
-ORBITAL provides the intended infrastructure for coordinating AI coding agents across isolated development environments.
-
-DreamData provides the intended document infrastructure for preserving the specifications, decisions, reviews, amendments, and verification evidence associated with those activities.
-
-Potential integration capabilities include:
-
-- Document-oriented development assignments.
-- Cross-agent review and amendment workflows.
-- Traceability between development tasks and governing specifications.
-- Preservation of development progress and verification evidence.
-- Development session and environment archival.
-- Long-term preservation of engineering decisions.
-
-Both projects retain independent architectures, governance, and development roadmaps.
-
-## Development Guidelines
-
-Development activities are subject to the applicable Hypotheses and project governance documents.
-
-Contributors and AI coding agents should review the following documents before undertaking applicable development activities.
-
-- [DD-H-0-R-1 — Universal Document Structure and Syntax](./hypothesis/DD-H-0-R-1.ddoc.md)
-- [DD-H-1-R-1 — Document Templates and Obligations](./hypothesis/DD-H-1-R-1.ddoc.md)
-- [DD-G-0-R-1 — DreamData Project-Wide Governance Framework](./docs/governances/DD-G-0-R-1.ddoc.md)
-- [DD-G-1-R-1 — DreamData Development Governance](./docs/governances/DD-G-1-R-1.ddoc.md)
+The projects maintain independent architectures and roadmaps.
 
 ## License
 
