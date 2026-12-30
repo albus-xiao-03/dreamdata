@@ -168,6 +168,20 @@ ground: "The proposed changes and verification criteria are drafted. Release rev
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-30T23:16:54Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under development. The document will remain active until a new revision of `DD-H-0` incorporates it or being terminated."
+related_files: null
+-->
+
+
 <!-- dreamdata:progress:end
 -->
 
