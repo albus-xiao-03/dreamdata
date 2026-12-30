@@ -68,6 +68,21 @@ ground: "The document is approved for `0.1.0-alpha` development. The approval ma
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 4
+state: revoked
+changed_at: "2026-12-30T06:35:07Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Replaced by `DD-S-1-R-2`."
+related_files:
+  - relation: "requires"
+    archive: "DD-S-1-R-2"
+-->
+
 <!-- dreamdata:approval:end
 -->
 
