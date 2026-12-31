@@ -144,6 +144,19 @@ ground: "The owner requested a successor specification. Formal Approval review o
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-31T21:11:48.465Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is ready for and under reviewing of the human owner."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
