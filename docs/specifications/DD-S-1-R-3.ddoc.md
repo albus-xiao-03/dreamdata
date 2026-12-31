@@ -189,6 +189,19 @@ ground: "The revised requirements and acceptance criteria are drafted. Review of
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-31T21:32:05Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The `DreamData` `0.1.0-alpha` specified by `DD-S-1-R-3` is under development. "
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
