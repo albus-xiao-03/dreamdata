@@ -608,6 +608,19 @@ ground: "The owner requested this successor draft. No formal approval review of 
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2026-12-31T00:31:27.314Z"
+actor:
+  type: agent
+  id: "DD:Codex:governance"
+  name: Codex
+  session_id: "01a2c95f-5b84-7e92-bda8-dba2c1c9fa67"
+ground: "At Albus Xiao’s direction, Codex submits DD-I-1-R-2 as registered in commit ff602b1305183aa3feba7c739e00148f6122d079 for the owner’s decision on the complete 0.1.0-alpha Rust Core plan against DD-S-1-R-2, including scope, feasibility, execution order, recovery and verification."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
