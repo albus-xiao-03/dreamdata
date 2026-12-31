@@ -153,6 +153,21 @@ ground: "The `DreamData` `0.1.0-alpha` specified by `DD-S-1-R-2` is under develo
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: terminated
+changed_at: "2026-12-31T18:30:45.113Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under amending."
+related_files:
+  - relation: "references"
+    archive: "DD-S-1-A-1"
+-->
+
 <!-- dreamdata:progress:end
 -->
 
