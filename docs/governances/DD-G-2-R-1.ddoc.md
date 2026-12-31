@@ -88,6 +88,19 @@ ground: "The proposed rules and compliance checks are drafted. Governance review
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-31T17:15:31.219Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under development during `0.1.0-alpha` development. "
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
