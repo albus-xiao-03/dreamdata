@@ -415,6 +415,19 @@ ground: "The static assessment and planning dispositions are drafted for the own
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-31T18:39:25Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is approved and waiting to be incorporated. "
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
