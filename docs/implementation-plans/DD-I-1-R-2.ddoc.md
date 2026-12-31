@@ -657,6 +657,23 @@ ground: "The plan assigns the revised alpha scope to work, checks and recovery. 
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: terminated
+changed_at: "2026-12-31T18:18:05.606Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Defects have been found in the implementation plan. `DD-S-1-R-2` is under amending."
+related_files:
+  - relation: "references"
+    archive: "DD-I-1-C-1"
+  - relation: "requires"
+    archive: "DD-S-1-A-1"
+-->
+
 <!-- dreamdata:progress:end
 -->
 
