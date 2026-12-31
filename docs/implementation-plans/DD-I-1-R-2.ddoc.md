@@ -621,6 +621,23 @@ ground: "At Albus Xiao’s direction, Codex submits DD-I-1-R-2 as registered in 
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: rejected
+changed_at: "2026-12-31T18:15:55.406Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Defects have been found in the implementaion plan. `DD-S-1-R-2` is under amending."
+related_files:
+  - relation: "references"
+    archive: "DD-I-1-C-1"
+  - relation: "requires"
+    archive: "DD-S-1-A-1"
+-->
+
 <!-- dreamdata:approval:end
 -->
 
