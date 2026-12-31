@@ -106,6 +106,21 @@ ground: "The document is approved for `0.1.0-alpha` development."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 4
+state: revoked
+changed_at: "2026-12-31T18:29:20.361Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under amending."
+related_files:
+  - relation: "references"
+    archive: "DD-S-1-A-1"
+-->
+
 <!-- dreamdata:approval:end
 -->
 
