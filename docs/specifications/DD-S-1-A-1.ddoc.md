@@ -168,6 +168,21 @@ ground: "The document is approved and waiting to be incorporated. "
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: finished
+changed_at: "2026-12-31T21:17:33Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "Incorporated by `DD-S-1-R-3`. "
+related_files:
+  - relation: "requires"
+    archive: "DD-S-1-R-3"
+-->
+
 <!-- dreamdata:progress:end
 -->
 
