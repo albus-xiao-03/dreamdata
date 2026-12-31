@@ -155,6 +155,19 @@ ground: "The proposed changes and checks are drafted. Review, disposition and ad
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2026-12-31T18:28:04.568Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is approved and waiting to be incorporated. "
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
