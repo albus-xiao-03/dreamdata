@@ -95,6 +95,19 @@ ground: "The assessment is drafted. Operational checks remain to be run."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2027-01-01T05:30:07.385Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under development."
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
