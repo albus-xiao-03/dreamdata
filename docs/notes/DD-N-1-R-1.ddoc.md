@@ -52,6 +52,19 @@ ground: "The owner chose recovery options. No one had requested formal approval 
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: pending
+changed_at: "2027-01-01T02:21:57Z"
+actor:
+  type: agent
+  id: "DD:Codex:governance"
+  name: Codex
+  session_id: "01a2cef5-f39e-7391-8d59-d981162edf02"
+ground: "At Albus Xiao’s direction, Codex submits DD-N-1-R-1 from commit af4259fbee687c1545ab245f1956255600128e09 for his approval review. The review covers the accuracy and attribution of the H05 and H06 decisions, the limits of recovery in 0.1.0-alpha and the status of distributed authority coordination as a future option."
+related_files: null
+-->
+
 <!-- dreamdata:approval:end
 -->
 
