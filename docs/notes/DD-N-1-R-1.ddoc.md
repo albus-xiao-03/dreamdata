@@ -97,6 +97,19 @@ ground: "Codex drafted the decision record for the owner."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 2
+state: active
+changed_at: "2027-01-01T05:39:36.271Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is under development."
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
