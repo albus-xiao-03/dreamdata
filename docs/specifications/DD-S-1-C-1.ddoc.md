@@ -108,6 +108,19 @@ ground: "The document is under development."
 related_files: null
 -->
 
+<!-- dreamdata:status
+sequence: 3
+state: finished
+changed_at: "2027-01-01T05:32:19.641Z"
+actor:
+  type: human
+  id: "DD:albus.xiao"
+  name: "Albus Xiao"
+  session_id: null
+ground: "The document is approved and effective on `DD-S-1` family. "
+related_files: null
+-->
+
 <!-- dreamdata:progress:end
 -->
 
